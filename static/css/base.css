@@ -1,0 +1,98 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: #e6e6e6 !important;
+  color: #e5e7eb;
+  font-family: "Inter", "Noto Sans JP", sans-serif;
+}
+
+.header {
+    top: 0;
+    width: 100%;
+    position: fixed;
+    background: #899ce1;
+    z-index: 9999;
+}
+
+.header-inner {
+  display: flex;
+  align-items: center;
+  padding: 12px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.header-inner a {
+  display: flex;
+  align-items: center;
+  font-weight: bold;
+  text-decoration: none;
+  color: black;
+  padding: 12px 20px;
+}
+
+.header-inner a:hover {
+  color: red;
+}
+
+.header-inner .accounts {
+  margin-left: auto;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+}
+
+.header-inner .accounts form {
+  display: flex;
+  margin: 0;
+}
+
+.header-inner .accounts form button {
+  font-size: 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  padding: 12px 20px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  color: black;
+}
+
+.header-inner .accounts form button:hover {
+  color: red;
+}
+
+main {
+  color: rgb(82, 82, 82);
+  max-width: 1200px;
+  margin: 24px auto;
+  padding-top: 80px;
+}
+
+.anime-card-base {
+  padding: 16px;
+  margin: 16px 0;
+  background: #899ce1;
+}
+
+.card {
+    border-radius: 14px;
+}
+
+.review-box {
+    border-bottom: 1px solid #ddd;
+    padding: 12px 0;
+}
+
+.review-box:last-child {
+    border-bottom: none;
+}
+
+textarea {
+    resize: vertical;
+}

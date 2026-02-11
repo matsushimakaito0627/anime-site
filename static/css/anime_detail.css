@@ -1,0 +1,89 @@
+/* ---------- カード共通 ---------- */
+.card {
+    background: #f5f7ff;
+    border-radius: 12px;
+    padding: 20px;
+    margin-bottom: 24px;
+    box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+}
+
+/* タイトル */
+.card h2 {
+    margin-top: 0;
+    color: #1f2937;
+}
+
+/* カテゴリバッジ */
+.badge {
+    display: inline-block;
+    padding: 4px 10px;
+    border-radius: 6px;
+    font-weight: bold;
+    background: #d1d9f0;
+    color: #1f2937;
+    margin-top: 8px;
+}
+
+/* レビュー */
+.review-box {
+    border-bottom: 1px solid #ddd;
+    padding: 12px 0;
+}
+
+.review-box:last-child {
+    border-bottom: none;
+}
+
+.review-box strong {
+    font-weight: bold;
+}
+
+.review-box span {
+    font-weight: bold;
+    color: #f59e0b; /* 星の色 */
+}
+
+.review-box p {
+    margin: 4px 0 0;
+}
+
+/* レビュー削除ボタン */
+.review-box a {
+    margin-top: 4px;
+    font-size: 0.8rem;
+    text-decoration: none;
+    color: #ef4444;
+}
+
+.review-box a:hover {
+    text-decoration: underline;
+}
+
+/* ---------- フォーム ---------- */
+form input, form select, form textarea {
+    width: 100%;
+    padding: 8px 12px;
+    margin-bottom: 12px;
+    border-radius: 8px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    box-sizing: border-box;
+}
+
+form button {
+    padding: 10px 16px;
+    border-radius: 8px;
+    border: none;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+form .btn-success {
+    background-color: #899ce1;
+    color: white;
+}
+
+form .btn-success:hover {
+    background-color: #6b83da;
+}

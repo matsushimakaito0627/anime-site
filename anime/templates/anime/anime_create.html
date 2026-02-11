@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+{% block title %}アニメ登録{% endblock %}
+{% block h1 %}アニメ登録{% endblock %}
+
+{% block content %}
+
+<div class="container-sm" style="max-width:720px;">
+
+    <form method="post" class="card" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div class="mb-3">
+            <label class="form-label">タイトル</label>
+            {{ form.title }}
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">説明</label>
+            {{ form.text }}
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">カテゴリ</label>
+            {{ form.category }}
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">画像</label>
+            {{ form.image }}
+        </div>
+
+        {% if form.errors %}
+        <div class="alert alert-danger">
+            入力内容に誤りがあります
+        </div>
+        {% endif %}
+
+        <div class="d-flex gap-2 mt-3">
+            <button type="submit" class="btn btn-success flex-fill">登録する</button>
+            <a href="{% url 'list-anime' %}" class="btn btn-secondary flex-fill">キャンセル</a>
+        </div>
+    </form>
+
+</div>
+
+{% endblock %}

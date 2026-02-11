@@ -1,0 +1,26 @@
+<div class="anime-card-wrapper">
+  <div class="card anime-card anime-card-base h-100">
+
+    <div class="img-wrap">
+      {% if anime.image %}
+        <img src="{{ anime.image.url }}" alt="">
+      {% endif %}
+
+      <div class="rating-box">
+        ★ {{ anime.avg_rating|floatformat:1|default:"-" }}
+      </div>
+    </div>
+
+    <div class="card-body">
+        <h5>{{ anime.title }}</h5>
+        <p class="anime-category">
+            {{ anime.get_category_display }}
+        </p>
+
+        <a href="{% url 'detail-anime' anime.pk %}" class="btn btn-sm btn-primary">
+            詳細
+        </a>
+    </div>
+
+  </div>
+</div>

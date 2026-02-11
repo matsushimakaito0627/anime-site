@@ -1,0 +1,41 @@
+{% extends 'base.html' %}
+
+{% block title %}アカウント作成{% endblock %}
+{% block h1 %}アカウント作成{% endblock %}
+
+{% block content %}
+<div class="container-sm" style="max-width:520px;">
+    <form method="post" class="card shadow p-4">
+        {% csrf_token %}
+
+        <div class="mb-3">
+            <label class="form-label">ユーザーID</label>
+            <input type="text" name="username" class="form-control" required>
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">パスワード</label>
+            <input type="password" name="password1" class="form-control" required>
+        </div>
+
+        <div class="mb-1">
+            <label class="form-label">パスワード確認</label>
+            <input type="password" name="password2" class="form-control" required>
+        </div>
+
+        <small class="text-muted">
+            パスワードは8文字以上で設定してください
+        </small>
+
+        {% if form.errors %}
+        <div class="alert alert-danger mt-3">
+            入力内容に誤りがあります
+        </div>
+        {% endif %}
+
+        <button type="submit" class="btn btn-success w-100 mt-4">
+            アカウント作成
+        </button>
+    </form>
+</div>
+{% endblock %}

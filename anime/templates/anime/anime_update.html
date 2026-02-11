@@ -1,0 +1,53 @@
+{% extends 'base.html' %}
+{% block title %}アニメ編集{% endblock %}
+{% block h1 %}アニメ編集{% endblock %}
+
+{% block content %}
+
+<div class="container-sm" style="max-width:720px;">
+
+    <form method="post" class="card" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <div class="mb-3">
+            <label class="form-label">タイトル</label>
+            {{ form.title }}
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">説明</label>
+            {{ form.text }}
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">カテゴリ</label>
+            {{ form.category }}
+        </div>
+
+        <div class="mb-3">
+            <label class="form-label">画像</label>
+            {{ form.image }}
+        </div>
+
+        {% if anime.image %}
+        <div class="mb-3">
+            <label class="form-label">現在の画像</label>
+            <img src="{{ anime.image.url }}" class="img-fluid rounded" alt="preview">
+        </div>
+        {% endif %}
+
+        {% if form.errors %}
+        <div class="alert alert-danger">
+            入力内容に誤りがあります
+        </div>
+        {% endif %}
+
+        <div class="d-flex gap-2 mt-3">
+            <button type="submit" class="btn btn-warning flex-fill">更新する</button>
+            <a href="{% url 'detail-anime' anime.pk %}" class="btn btn-secondary flex-fill">戻る</a>
+        </div>
+    </form>
+
+</div>
+
+{% endblock %}

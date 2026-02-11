@@ -1,0 +1,78 @@
+{% extends 'base.html' %}
+{% block title %}{{ anime.title }}{% endblock %}
+{% block h1 %}アニメ詳細{% endblock %}
+
+{% block content %}
+
+<div class="container">
+
+    <!-- アニメ情報カード -->
+    <div class="card">
+        {% if anime.image %}
+        <div class="img-wrap mb-3">
+            <img src="{{ anime.image.url }}" alt="{{ anime.title }}">
+        </div>
+        {% endif %}
+
+        <h2>{{ anime.title }}</h2>
+        <span class="badge">{{ anime.get_category_display }}</span>
+        <p class="mt-3">{{ anime.text }}</p>
+
+        <div class="d-flex gap-2 mt-3">
+            <a href="{% url 'update-anime' anime.pk %}" class="btn btn-warning flex-fill">編集</a>
+            <a href="{% url 'delete-anime' anime.pk %}" class="btn btn-danger flex-fill">削除</a>
+        </div>
+    </div>
+
+    {% if user.is_authenticated %}
+    <!-- レビュー投稿フォーム -->
+    <div class="card">
+        <h4>レビューを書く</h4>
+
+        <form method="post" action="{% url 'review_create' %}">
+            {% csrf_token %}
+            <input type="hidden" name="anime_id" value="{{ anime.id }}">
+
+            <label class="form-label">評価</label>
+            <select name="rating">
+                {% for i in "12345" %}
+                <option value="{{ i }}"
+                {% if my_review and my_review.rating|stringformat:"s" == i %}selected{% endif %}>
+                    ★ {{ i }}
+                </option>
+                {% endfor %}
+            </select>
+
+            <label class="form-label">コメント</label>
+            <textarea name="comment" rows="3">{% if my_review %}{{ my_review.comment }}{% endif %}</textarea>
+
+            <button type="submit" class="btn btn-success mt-2">
+                {% if my_review %}更新{% else %}投稿{% endif %}
+            </button>
+        </form>
+    </div>
+    {% endif %}
+
+    <!-- レビュー一覧 -->
+    <div class="card">
+        <h4>レビュー一覧</h4>
+
+        {% for review in reviews %}
+        <div class="review-box">
+            <div class="d-flex justify-content-between">
+                <strong>{{ review.user.username }}</strong>
+                <span>★{{ review.rating }}</span>
+            </div>
+            <p class="mt-2">{{ review.comment }}</p>
+            {% if user == review.user %}
+            <a href="{% url 'review_delete' review.pk %}">削除</a>
+            {% endif %}
+        </div>
+        {% empty %}
+        <p>まだレビューはありません</p>
+        {% endfor %}
+    </div>
+
+</div>
+
+{% endblock %}

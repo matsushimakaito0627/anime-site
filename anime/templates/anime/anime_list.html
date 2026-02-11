@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}アニメ一覧{% endblock %}
+{% block h1 %}アニメ一覧{% endblock %}
+
+{% block content %}
+<link rel="stylesheet" href="{% static 'anime/css/anime_list.css' %}">
+
+<form class="search-form" method="get">
+    <input type="text" id="searchBox" name="q" placeholder="ワードで検索" value="{{ request.GET.q }}">
+    <button type="submit">検索</button>
+</form>
+<h2>カテゴリで絞り込み</h2>
+
+<div class="category-filter">
+    <a href="?" class="{% if not selected_category %}active{% endif %}">全部</a>
+
+    {% for key,label in categories %}
+        <a href="?category={{ key }}" class="{% if selected_category == key %}active{% endif %}">
+            {{ label }}
+        </a>
+    {% endfor %}
+</div>
+
+<section class="anime-list">
+    
+    <h2>おすすめ</h2>
+    <div class="row-scroll">
+        {% for anime in recommend_list %}
+            {% include "anime/_card.html" %}
+        {% endfor %}
+    </div>
+
+    <h2>新着</h2>
+    <div class="row-scroll">
+        {% for anime in new_list %}
+            {% include "anime/_card.html" %}
+        {% endfor %}
+    </div>
+
+    <h2>評価順</h2>
+    <div class="row-scroll">
+        {% for anime in rating_list %}
+            {% include "anime/_card.html" %}
+        {% endfor %}
+    </div>
+
+    <h2>レビュー多い順</h2>
+    <div class="row-scroll">
+        {% for anime in review_many_list %}
+            {% include "anime/_card.html" %}
+        {% endfor %}
+    </div>
+
+    <h2>すべてのアニメ</h2>
+
+    <div class="anime-grid">
+        {% for anime in object_list %}
+        <div class="anime-card" data-title="{{ anime.title }}">
+            <h3>{{ anime.title }}</h3>
+            <span class="category">{{ anime.get_category_display }}</span>
+            <a href="{% url 'detail-anime' anime.pk %}">詳細</a>
+        </div>
+        {% empty %}
+        <p class="empty">検索結果がありません</p>
+        {% endfor %}
+    </div>
+</section>
+<script src="{% static 'js/app.js' %}"></script>
+{% endblock %}

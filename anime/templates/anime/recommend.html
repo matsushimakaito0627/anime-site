@@ -1,0 +1,20 @@
+<h2>あなたへのおすすめ</h2>
+
+{% if favorite_categories %}
+  <p>
+    あなたがよく高評価している
+    「{{ favorite_categories|join:"・" }}」
+    ジャンルから選びました
+  </p>
+{% endif %}
+
+{% if animes %}
+  {% for anime in animes %}
+    <div>
+      <h3>{{ anime.title }}</h3>
+      <p>{{ anime.get_category_display }}</p>
+    </div>
+  {% endfor %}
+{% else %}
+  <p>おすすめを作るためのデータがまだ足りません</p>
+{% endif %}
