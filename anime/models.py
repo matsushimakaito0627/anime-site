@@ -1,5 +1,6 @@
 from django.conf import settings
 from django.db import models
+from django.core.validators import MinValueValidator, MaxValueValidator
 
 CATEGORY = [('action','アクション、バトル'),('SF','SF'),('fantasy','ファンタジー'),('daily','日常'),('romance','恋愛,ラブコメ'),('comedy','コメディ、ギャグ'),('horror','ホラー'),('sports','スポーツ'),('music','音楽'),('jobs','仕事'),('other','その他')]
 
@@ -23,6 +24,8 @@ class Anime(models.Model):
 
     def __str__(self):
         return self.title
+
+
 class Review(models.Model):
     user = models.ForeignKey(
         settings.AUTH_USER_MODEL,
@@ -34,7 +37,12 @@ class Review(models.Model):
         on_delete=models.CASCADE,
         related_name='reviews'
     )
-    rating = models.IntegerField()
+    rating = models.IntegerField(
+        validators=[
+            MinValueValidator(1),
+            MaxValueValidator(5)
+        ]
+    )
     comment = models.TextField(blank=True)
     created_at = models.DateTimeField(auto_now_add=True)
 
